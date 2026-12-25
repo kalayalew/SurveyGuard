@@ -1,0 +1,18 @@
+{
+  "title": "Synthetic socioeconomic and employment research workflow",
+  "public_variables": ["age", "gender", "district", "education_level", "employment_status", "employment_type", "hours_worked", "monthly_earnings", "savings_amount", "loan_amount", "bank_account", "food_insecurity", "receives_assistance"],
+  "identifiers": [["respondent_id"]],
+  "outliers": [
+    {"columns": ["monthly_earnings"], "method": "iqr", "when": {"column": "employment_type", "op": "in", "values": ["Employee", "Self-employed"]}},
+    {"columns": ["savings_amount"], "method": "mad", "when": {"column": "savings", "op": "eq", "value": true}}
+  ],
+  "additional_analyses": [
+    {"id": "residence_frequency", "type": "frequency", "parameters": {"column": "residence_type", "levels": ["Urban", "Rural"]}},
+    {"id": "correlation_matrix", "type": "correlation", "parameters": {"columns": ["age", "hours_worked", "monthly_earnings"]}}
+  ],
+  "earnings_bins": [0, 50, 100, 150, 200, 300, 500, 750, 1000],
+  "weighted_income_bins": [0, 200, 300, 400, 500, 600, 800, 1200],
+  "candidate_thresholds": [3, 5],
+  "formats": ["html", "markdown", "json", "excel", "csv"],
+  "package": {"include_data": true, "sample_columns": ["stratum", "psu", "population_psus", "income", "employed", "sampling_weight"], "data_license": "synthetic"}
+}

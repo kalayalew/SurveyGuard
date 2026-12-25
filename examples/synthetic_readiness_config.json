@@ -1,0 +1,18 @@
+{
+  "scope": "Review of the two existing fictional SSES anonymized candidates using recorded aggregate evidence. Candidate-specific rule and metadata validation and institutional decisions remain pending.",
+  "limitations": ["Synthetic examples do not represent actual surveys or institutional release decisions.", "Selected k and sensitive-attribute measures do not cover all disclosure risks.", "Candidate-specific validation rules require harmonization after generalization."],
+  "criteria": [
+    {"id": "quality", "domain": "data_quality", "description": "Candidate-specific validation failures", "kind": "threshold", "evidence": "candidate_validation_failures", "operator": "eq", "threshold": 0, "mandatory": true},
+    {"id": "metadata", "domain": "metadata", "description": "Confirm candidate dictionary and changed variable definitions", "kind": "human", "evidence": "candidate_metadata_review", "mandatory": true},
+    {"id": "documentation", "domain": "documentation", "description": "Methodology and transformation configuration available", "kind": "threshold", "evidence": "documentation_available", "operator": "eq", "threshold": true},
+    {"id": "k", "domain": "disclosure_risk", "description": "Zero records below selected exact-pattern k", "kind": "threshold", "evidence": "below_k", "operator": "eq", "threshold": 0, "mandatory": true, "blocker": true},
+    {"id": "diversity", "domain": "sensitive_attribute_disclosure", "description": "Maximum records below selected l across assessed attributes", "kind": "threshold", "evidence": "max_below_l", "operator": "eq", "threshold": 0, "mandatory": true},
+    {"id": "utility", "domain": "analytical_utility", "description": "No unmet configured utility tolerances", "kind": "threshold", "evidence": "unmet_utility_tolerances", "operator": "eq", "threshold": 0, "mandatory": true},
+    {"id": "design", "domain": "survey_design", "description": "Complex survey design information", "kind": "not_applicable", "explanation": "The SSES is an unweighted fictional reference, with no probability sampling design."},
+    {"id": "replay", "domain": "reproducibility", "description": "Candidate workflow reproduction reviewed", "kind": "human", "evidence": "candidate_replay_review"},
+    {"id": "audit", "domain": "audit_separation", "description": "Expected candidate schema excludes direct identifiers and internal audit columns", "kind": "threshold", "evidence": "candidate_schema_verified", "operator": "eq", "threshold": true, "mandatory": true},
+    {"id": "export", "domain": "export_integrity", "description": "Candidate dimensions and independent class counts reconciled", "kind": "threshold", "evidence": "export_verified", "operator": "eq", "threshold": true, "mandatory": true},
+    {"id": "context", "domain": "contextual_disclosure", "description": "Contextual disclosure review", "kind": "human", "evidence": "contextual_review", "mandatory": true, "blocker": true},
+    {"id": "institution", "domain": "institutional_approval", "description": "Institutional release decision", "kind": "human", "evidence": "institutional_review", "mandatory": true, "blocker": true}
+  ]
+}

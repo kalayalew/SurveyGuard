@@ -1,0 +1,10 @@
+[
+  {"id":"mean_age","type":"hypothesis","parameters":{"method":"one_sample_t","value":"age","null_mean":40}},
+  {"id":"earnings_welch","type":"hypothesis","parameters":{"method":"welch_t","value":"monthly_earnings","group":"residence_type","levels":["Urban","Rural"]}},
+  {"id":"earnings_rank","type":"hypothesis","parameters":{"method":"mann_whitney","value":"monthly_earnings","group":"residence_type","levels":["Urban","Rural"]}},
+  {"id":"bank_gender","type":"hypothesis","parameters":{"method":"chi_square","value":"gender","other":"bank_account"}},
+  {"id":"bank_welfare","type":"hypothesis","parameters":{"method":"fisher","value":"bank_account","other":"receives_assistance","levels":[[false,true],[false,true]]}},
+  {"id":"earnings_region","type":"hypothesis","parameters":{"method":"anova","value":"monthly_earnings","group":"region","levels":["Avenor","Brelith","Corvane","Demerin","Elarune"]}},
+  {"id":"earnings_pearson","type":"hypothesis","parameters":{"method":"pearson","value":"monthly_earnings","other":"hours_worked"}},
+  {"id":"earnings_spearman","type":"hypothesis","parameters":{"method":"spearman","value":"monthly_earnings","other":"hours_worked"}}
+]

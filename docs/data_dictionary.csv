@@ -1,0 +1,33 @@
+variable_name,description,data_type,valid_categories_or_range,units,analytical_level,skip_condition
+respondent_id,Unique identifier for an adult respondent,string,R00001 to R05000,,Individual,Always recorded
+household_id,Identifier shared by adults in the same household,string,H followed by five digits,,Household,Always recorded
+region,Fictional region of household residence,categorical,Avenor | Brelith | Corvane | Demerin | Elarune,,Household,Always recorded
+district,Fictional district of household residence,categorical,Region name followed by Vale | Ridge | Reach,,Household,Always recorded
+residence_type,Settlement type,categorical,Urban | Rural,,Household,Always recorded
+age,Age at interview,integer,18 to 90,years,Individual,Always recorded
+gender,Fictional respondent gender category,categorical,Woman | Man | Nonbinary,,Individual,Always recorded
+marital_status,Current marital or partnership status,categorical,Never married | Married or partnered | Separated or divorced | Widowed,,Individual,Always recorded
+population_group,Fictional household population category,categorical,Aster | Brindle | Celyn,,Household,Always recorded
+household_size,Total household members including members outside the adult respondent roster,integer,1 to 10,persons,Household,Always recorded
+relationship_to_head,Respondent relationship to the household head,categorical,Head | Spouse or partner | Adult child | Other relative | Non-relative,,Individual,Always recorded
+education_level,Schooling band derived from completed schooling,categorical,No schooling (0) | Some primary (1–5) | Primary (6–11) | Secondary (12–14) | Postsecondary (15–22),,Individual,Always recorded
+years_of_schooling,Completed years of formal schooling,integer,0 to min(22; age minus 6),years,Individual,Always recorded
+literacy,Respondent reports being able to read and write,boolean,True | False,,Individual,Always recorded
+vocational_training,Respondent has ever completed vocational training,boolean,True | False,,Individual,Always recorded
+employment_status,Current labor force classification,categorical,Employed | Unemployed | Outside labor force,,Individual,Always recorded
+employment_type,Class of worker in the main job,categorical,Employee | Self-employed | Unpaid family worker,,Individual,Blank unless employed
+sector,Main job industry group,categorical,Agriculture | Industry | Services,,Individual,Blank unless employed
+hours_worked,Usual weekly hours in the main job,integer,1 to 80,hours per week,Individual,Blank unless employed
+monthly_earnings,Monthly cash earnings from the main job,decimal,0 or greater; 0 for unpaid family workers and positive for paid workers,fictional currency units per month,Individual,Blank unless employed
+formal_contract,Employee has a formal employment contract,boolean,True | False,,Individual,Blank unless employment_type is Employee
+job_search,Respondent is actively looking for work under the survey definition,boolean,True | False,,Individual,Always recorded; True exactly when unemployed
+unemployment_duration,Completed months in the current unemployment spell,integer,0 to 12 × (age minus 15),months,Individual,Blank unless unemployed
+work_experience,Completed years of work experience,integer,0 to age minus max(15; 6 plus years_of_schooling),years,Individual,Always recorded
+bank_account,Respondent currently holds a bank account,boolean,True | False,,Individual,Always recorded
+savings,Respondent currently has savings,boolean,True | False,,Individual,Always recorded
+savings_amount,Current amount saved,decimal,Greater than 0,fictional currency units,Individual,Blank unless savings is True
+borrowed,Respondent borrowed in the previous 12 months,boolean,True | False,,Individual,Always recorded
+loan_amount,Total amount borrowed in the previous 12 months,decimal,Greater than 0,fictional currency units,Individual,Blank unless borrowed is True
+household_income,Total monthly household income from all sources,decimal,Greater than 0,fictional currency units per month,Household,Always recorded
+food_insecurity,Household food insecurity category,categorical,None or mild | Moderate | Severe,,Household,Always recorded
+receives_assistance,Household currently receives assistance,boolean,True | False,,Household,Always recorded

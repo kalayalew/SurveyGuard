@@ -1,0 +1,494 @@
+{
+  "protected": [
+    "respondent_id",
+    "household_id",
+    "region",
+    "district",
+    "food_insecurity",
+    "receives_assistance",
+    "employment_status",
+    "years_of_schooling"
+  ],
+  "operations": [
+    {
+      "id": "exact_copies",
+      "type": "duplicates",
+      "reason": "Remove identical full records under stable input order; retain the earliest copy.",
+      "match": "exact",
+      "strategy": "keep_first",
+      "order_by": [],
+      "max_records": 40
+    },
+    {
+      "id": "identifier_review",
+      "type": "duplicates",
+      "reason": "Retain conflicting respondent identifiers until a researcher can verify respondent identity.",
+      "match": "identifier",
+      "columns": [
+        "respondent_id"
+      ],
+      "strategy": "flag"
+    },
+    {
+      "id": "blank_gender",
+      "type": "standardize_missing",
+      "reason": "Whitespace-only gender codes represent missing responses.",
+      "variable": "gender",
+      "blank": true,
+      "max_cells": 50
+    },
+    {
+      "id": "documented_corrections",
+      "type": "correct",
+      "reason": "Apply reviewed, simultaneous rule-based corrections using the questionnaire and data dictionary.",
+      "rules": [
+        {
+          "id": "categories.residence_type",
+          "variable": "residence_type",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.residence_type",
+          "value": null
+        },
+        {
+          "id": "categories.gender",
+          "variable": "gender",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.gender",
+          "value": null,
+          "when": {
+            "column": "gender",
+            "op": "not_in",
+            "values": [
+              "Womn"
+            ]
+          }
+        },
+        {
+          "id": "categories.gender.Womn",
+          "variable": "gender",
+          "reason": "Correct an unambiguous observed spelling variant of the documented category.",
+          "failure_rule": "categories.gender",
+          "when": {
+            "column": "gender",
+            "op": "eq",
+            "value": "Womn"
+          },
+          "value": "Woman"
+        },
+        {
+          "id": "categories.marital_status",
+          "variable": "marital_status",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.marital_status",
+          "value": null,
+          "when": {
+            "column": "marital_status",
+            "op": "not_in",
+            "values": [
+              "Widowd"
+            ]
+          }
+        },
+        {
+          "id": "categories.marital_status.Widowd",
+          "variable": "marital_status",
+          "reason": "Correct an unambiguous observed spelling variant of the documented category.",
+          "failure_rule": "categories.marital_status",
+          "when": {
+            "column": "marital_status",
+            "op": "eq",
+            "value": "Widowd"
+          },
+          "value": "Widowed"
+        },
+        {
+          "id": "categories.population_group",
+          "variable": "population_group",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.population_group",
+          "value": null
+        },
+        {
+          "id": "categories.relationship_to_head",
+          "variable": "relationship_to_head",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.relationship_to_head",
+          "value": null
+        },
+        {
+          "id": "categories.literacy",
+          "variable": "literacy",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.literacy",
+          "value": null
+        },
+        {
+          "id": "categories.vocational_training",
+          "variable": "vocational_training",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.vocational_training",
+          "value": null
+        },
+        {
+          "id": "skip.employment_type",
+          "variable": "employment_type",
+          "reason": "Clear an observed response outside the documented questionnaire universe.",
+          "failure_rule": "skip.employment_type",
+          "value": null
+        },
+        {
+          "id": "categories.employment_type",
+          "variable": "employment_type",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.employment_type",
+          "value": null
+        },
+        {
+          "id": "skip.sector",
+          "variable": "sector",
+          "reason": "Clear an observed response outside the documented questionnaire universe.",
+          "failure_rule": "skip.sector",
+          "value": null
+        },
+        {
+          "id": "categories.sector",
+          "variable": "sector",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.sector",
+          "value": null,
+          "when": {
+            "column": "sector",
+            "op": "not_in",
+            "values": [
+              "Servicez"
+            ]
+          }
+        },
+        {
+          "id": "categories.sector.Servicez",
+          "variable": "sector",
+          "reason": "Correct an unambiguous observed spelling variant of the documented category.",
+          "failure_rule": "categories.sector",
+          "when": {
+            "column": "sector",
+            "op": "eq",
+            "value": "Servicez"
+          },
+          "value": "Services"
+        },
+        {
+          "id": "skip.hours_worked",
+          "variable": "hours_worked",
+          "reason": "Clear an observed response outside the documented questionnaire universe.",
+          "failure_rule": "skip.hours_worked",
+          "value": null
+        },
+        {
+          "id": "skip.monthly_earnings",
+          "variable": "monthly_earnings",
+          "reason": "Clear an observed response outside the documented questionnaire universe.",
+          "failure_rule": "skip.monthly_earnings",
+          "value": null
+        },
+        {
+          "id": "skip.formal_contract",
+          "variable": "formal_contract",
+          "reason": "Clear an observed response outside the documented questionnaire universe.",
+          "failure_rule": "skip.formal_contract",
+          "value": null
+        },
+        {
+          "id": "categories.formal_contract",
+          "variable": "formal_contract",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.formal_contract",
+          "value": null
+        },
+        {
+          "id": "skip.unemployment_duration",
+          "variable": "unemployment_duration",
+          "reason": "Clear an observed response outside the documented questionnaire universe.",
+          "failure_rule": "skip.unemployment_duration",
+          "value": null
+        },
+        {
+          "id": "categories.bank_account",
+          "variable": "bank_account",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.bank_account",
+          "value": null
+        },
+        {
+          "id": "categories.savings",
+          "variable": "savings",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.savings",
+          "value": null
+        },
+        {
+          "id": "skip.savings_amount",
+          "variable": "savings_amount",
+          "reason": "Clear an observed response outside the documented questionnaire universe.",
+          "failure_rule": "skip.savings_amount",
+          "value": null
+        },
+        {
+          "id": "categories.borrowed",
+          "variable": "borrowed",
+          "reason": "Unrecognized category codes are set missing unless an explicit spelling correction is available.",
+          "failure_rule": "categories.borrowed",
+          "value": null
+        },
+        {
+          "id": "skip.loan_amount",
+          "variable": "loan_amount",
+          "reason": "Clear an observed response outside the documented questionnaire universe.",
+          "failure_rule": "skip.loan_amount",
+          "value": null
+        },
+        {
+          "id": "range.age",
+          "variable": "age",
+          "reason": "Flagged values outside documented numeric bounds are set missing; their true values are unknown.",
+          "failure_rule": "range.age",
+          "value": null
+        },
+        {
+          "id": "range.household_size",
+          "variable": "household_size",
+          "reason": "Flagged values outside documented numeric bounds are set missing; their true values are unknown.",
+          "failure_rule": "range.household_size",
+          "value": null
+        },
+        {
+          "id": "range.hours_worked",
+          "variable": "hours_worked",
+          "reason": "Flagged values outside documented numeric bounds are set missing; their true values are unknown.",
+          "failure_rule": "range.hours_worked",
+          "value": null
+        },
+        {
+          "id": "range.unemployment_duration",
+          "variable": "unemployment_duration",
+          "reason": "Flagged values outside documented numeric bounds are set missing; their true values are unknown.",
+          "failure_rule": "range.unemployment_duration",
+          "value": null
+        },
+        {
+          "id": "range.work_experience",
+          "variable": "work_experience",
+          "reason": "Flagged values outside documented numeric bounds are set missing; their true values are unknown.",
+          "failure_rule": "range.work_experience",
+          "value": null
+        },
+        {
+          "id": "range.savings_amount",
+          "variable": "savings_amount",
+          "reason": "Flagged values outside documented numeric bounds are set missing; their true values are unknown.",
+          "failure_rule": "range.savings_amount",
+          "value": null
+        },
+        {
+          "id": "range.loan_amount",
+          "variable": "loan_amount",
+          "reason": "Flagged values outside documented numeric bounds are set missing; their true values are unknown.",
+          "failure_rule": "range.loan_amount",
+          "value": null
+        },
+        {
+          "id": "range.household_income",
+          "variable": "household_income",
+          "reason": "Flagged values outside documented numeric bounds are set missing; their true values are unknown.",
+          "failure_rule": "range.household_income",
+          "value": null
+        },
+        {
+          "id": "range.monthly_earnings",
+          "variable": "monthly_earnings",
+          "reason": "Flagged values outside documented numeric bounds are set missing; their true values are unknown.",
+          "failure_rule": "range.monthly_earnings",
+          "value": null
+        },
+        {
+          "id": "job_search.Unemployed",
+          "variable": "job_search",
+          "reason": "The documented job-search indicator follows the recorded labor-force status.",
+          "failure_rule": "logic.job_search",
+          "when": {
+            "column": "employment_status",
+            "op": "eq",
+            "value": "Unemployed"
+          },
+          "value": true
+        },
+        {
+          "id": "job_search.Employed",
+          "variable": "job_search",
+          "reason": "The documented job-search indicator follows the recorded labor-force status.",
+          "failure_rule": "logic.job_search",
+          "when": {
+            "column": "employment_status",
+            "op": "eq",
+            "value": "Employed"
+          },
+          "value": false
+        },
+        {
+          "id": "job_search.Outside labor force",
+          "variable": "job_search",
+          "reason": "The documented job-search indicator follows the recorded labor-force status.",
+          "failure_rule": "logic.job_search",
+          "when": {
+            "column": "employment_status",
+            "op": "eq",
+            "value": "Outside labor force"
+          },
+          "value": false
+        },
+        {
+          "id": "education.No schooling",
+          "variable": "education_level",
+          "reason": "Recompute the documented schooling band from recorded completed years.",
+          "failure_rule": "logic.education_level",
+          "when": {
+            "and": [
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 0
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 0
+              }
+            ]
+          },
+          "value": "No schooling"
+        },
+        {
+          "id": "education.Some primary",
+          "variable": "education_level",
+          "reason": "Recompute the documented schooling band from recorded completed years.",
+          "failure_rule": "logic.education_level",
+          "when": {
+            "and": [
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 1
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 5
+              }
+            ]
+          },
+          "value": "Some primary"
+        },
+        {
+          "id": "education.Primary",
+          "variable": "education_level",
+          "reason": "Recompute the documented schooling band from recorded completed years.",
+          "failure_rule": "logic.education_level",
+          "when": {
+            "and": [
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 6
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 11
+              }
+            ]
+          },
+          "value": "Primary"
+        },
+        {
+          "id": "education.Secondary",
+          "variable": "education_level",
+          "reason": "Recompute the documented schooling band from recorded completed years.",
+          "failure_rule": "logic.education_level",
+          "when": {
+            "and": [
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 12
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 14
+              }
+            ]
+          },
+          "value": "Secondary"
+        },
+        {
+          "id": "education.Postsecondary",
+          "variable": "education_level",
+          "reason": "Recompute the documented schooling band from recorded completed years.",
+          "failure_rule": "logic.education_level",
+          "when": {
+            "and": [
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 15
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 22
+              }
+            ]
+          },
+          "value": "Postsecondary"
+        }
+      ],
+      "max_cells": 200
+    },
+    {
+      "id": "hours_mode",
+      "type": "impute",
+      "reason": "Illustrative mode imputation within recorded employment types; retain tied or empty groups unresolved.",
+      "variable": "hours_worked",
+      "method": "mode",
+      "group_by": [
+        "employment_type"
+      ],
+      "max_cells": 40
+    },
+    {
+      "id": "savings_median",
+      "type": "impute",
+      "reason": "Illustrative median imputation within region for observed savers; preserve questionnaire skips.",
+      "variable": "savings_amount",
+      "method": "median",
+      "group_by": [
+        "region"
+      ],
+      "max_cells": 40
+    },
+    {
+      "id": "employment_indicator",
+      "type": "indicator",
+      "reason": "Create an analysis indicator from recorded status while retaining the original status.",
+      "variable": "employment_status",
+      "target": "employed_indicator",
+      "positive": [
+        "Employed"
+      ],
+      "negative": [
+        "Unemployed",
+        "Outside labor force"
+      ],
+      "max_cells": 5100
+    }
+  ]
+}

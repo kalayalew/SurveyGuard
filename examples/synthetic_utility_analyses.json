@@ -1,0 +1,168 @@
+[
+  {
+    "id": "earnings_distribution",
+    "type": "descriptive",
+    "parameters": {
+      "columns": [
+        "monthly_earnings"
+      ]
+    },
+    "when": {
+      "column": "employment_type",
+      "op": "in",
+      "values": [
+        "Employee",
+        "Self-employed"
+      ]
+    }
+  },
+  {
+    "id": "earnings_by_gender",
+    "type": "subgroup",
+    "parameters": {
+      "columns": [
+        "monthly_earnings"
+      ],
+      "group_by": [
+        "gender"
+      ]
+    },
+    "when": {
+      "column": "employment_type",
+      "op": "in",
+      "values": [
+        "Employee",
+        "Self-employed"
+      ]
+    }
+  },
+  {
+    "id": "earnings_hours",
+    "type": "correlation",
+    "parameters": {
+      "columns": [
+        "monthly_earnings",
+        "hours_worked"
+      ],
+      "method": "pearson"
+    },
+    "when": {
+      "column": "employment_type",
+      "op": "in",
+      "values": [
+        "Employee",
+        "Self-employed"
+      ]
+    }
+  },
+  {
+    "id": "gender_employment",
+    "type": "contingency",
+    "parameters": {
+      "row": "gender",
+      "column": "employment_status",
+      "row_levels": [
+        "Woman",
+        "Man",
+        "Nonbinary"
+      ],
+      "column_levels": [
+        "Employed",
+        "Unemployed",
+        "Outside labor force"
+      ]
+    }
+  },
+  {
+    "id": "earnings_model",
+    "type": "ols",
+    "parameters": {
+      "outcome": "monthly_earnings",
+      "predictors": [
+        "hours_worked",
+        "work_experience"
+      ],
+      "categorical": {
+        "gender": [
+          "Woman",
+          "Man",
+          "Nonbinary"
+        ]
+      }
+    },
+    "when": {
+      "column": "employment_type",
+      "op": "in",
+      "values": [
+        "Employee",
+        "Self-employed"
+      ]
+    }
+  },
+  {
+    "id": "gender_distribution",
+    "type": "frequency",
+    "parameters": {
+      "column": "gender",
+      "levels": [
+        "Woman",
+        "Man",
+        "Nonbinary"
+      ]
+    }
+  },
+  {
+    "id": "assistance_indicator",
+    "type": "indicator",
+    "parameters": {
+      "column": "receives_assistance",
+      "positive": true,
+      "negative": false
+    }
+  },
+  {
+    "id": "gender_employment_v",
+    "type": "association",
+    "parameters": {
+      "row": "gender",
+      "column": "employment_status"
+    }
+  },
+  {
+    "id": "earnings_hours_rank",
+    "type": "correlation",
+    "parameters": {
+      "columns": [
+        "monthly_earnings",
+        "hours_worked"
+      ],
+      "method": "spearman"
+    },
+    "when": {
+      "column": "employment_type",
+      "op": "in",
+      "values": [
+        "Employee",
+        "Self-employed"
+      ]
+    }
+  },
+  {
+    "id": "bank_model",
+    "type": "logit",
+    "parameters": {
+      "outcome": "bank_account",
+      "predictors": [
+        "work_experience"
+      ],
+      "categorical": {
+        "gender": [
+          "Woman",
+          "Man",
+          "Nonbinary"
+        ]
+      },
+      "covariance": "HC0"
+    }
+  }
+]

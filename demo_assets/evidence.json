@@ -1,0 +1,285 @@
+{
+  "quality": {
+    "stages": [
+      {
+        "Stage": "Reference",
+        "Records": 5000,
+        "Exact copies beyond first": 0,
+        "Failed checks": 0,
+        "Unevaluable": 23557
+      },
+      {
+        "Stage": "Corrupted",
+        "Records": 5025,
+        "Exact copies beyond first": 25,
+        "Failed checks": 299,
+        "Unevaluable": 23789
+      },
+      {
+        "Stage": "Cleaned",
+        "Records": 5000,
+        "Exact copies beyond first": 0,
+        "Failed checks": 168,
+        "Unevaluable": 23656
+      }
+    ],
+    "new_failures": 25
+  },
+  "scenarios": {
+    "3": {
+      "k": 3,
+      "quasi_identifiers": [
+        "district",
+        "age",
+        "gender",
+        "education_level"
+      ],
+      "risk": [
+        {
+          "Stage": "Original",
+          "Assessed": 5000,
+          "Sample unique": 1992,
+          "Records below k": 3330
+        },
+        {
+          "Stage": "Candidate",
+          "Assessed": 5000,
+          "Sample unique": 7,
+          "Records below k": 7
+        }
+      ],
+      "generalized_below": 21,
+      "budget": 60,
+      "cells": 24,
+      "affected": 24,
+      "utility": [
+        {
+          "Estimate": "Mean monthly earnings",
+          "Original": 115.91500169,
+          "Candidate": 115.91500169,
+          "Original n": 2961,
+          "Candidate n": 2961,
+          "Common sample change": 0.0
+        },
+        {
+          "Estimate": "Hours coefficient",
+          "Original": 1.27107275,
+          "Candidate": 1.27107275,
+          "Original n": 2961,
+          "Candidate n": 2961,
+          "Common sample change": 0.0
+        }
+      ],
+      "unmet": 0,
+      "review": {
+        "met": 3,
+        "unmet": 2,
+        "unevaluable": 2,
+        "unspecified": 0,
+        "not_applicable": 1,
+        "requires_human_review": 4,
+        "blocking_criteria": 7,
+        "missing_evidence": 6,
+        "human_decisions_required": 4,
+        "candidate_status": "incomplete_candidate",
+        "review_status": "incomplete_candidate",
+        "release_authorized": false
+      },
+      "criteria": [
+        {
+          "description": "Candidate-specific validation failures",
+          "status": "unevaluable",
+          "blocking": true
+        },
+        {
+          "description": "Confirm candidate dictionary and changed variable definitions",
+          "status": "requires_human_review",
+          "blocking": true
+        },
+        {
+          "description": "Methodology and transformation configuration available",
+          "status": "met",
+          "blocking": false
+        },
+        {
+          "description": "Zero records below selected exact-pattern k",
+          "status": "unmet",
+          "blocking": true
+        },
+        {
+          "description": "Maximum records below selected l across assessed attributes",
+          "status": "unmet",
+          "blocking": true
+        },
+        {
+          "description": "No unmet configured utility tolerances",
+          "status": "met",
+          "blocking": false
+        },
+        {
+          "description": "Complex survey design information",
+          "status": "not_applicable",
+          "blocking": false
+        },
+        {
+          "description": "Candidate workflow reproduction reviewed",
+          "status": "requires_human_review",
+          "blocking": false
+        },
+        {
+          "description": "Expected candidate schema excludes direct identifiers and internal audit columns",
+          "status": "met",
+          "blocking": false
+        },
+        {
+          "description": "Candidate dimensions and independent class counts reconciled",
+          "status": "unevaluable",
+          "blocking": true
+        },
+        {
+          "description": "Contextual disclosure review",
+          "status": "requires_human_review",
+          "blocking": true
+        },
+        {
+          "description": "Institutional release decision",
+          "status": "requires_human_review",
+          "blocking": true
+        }
+      ]
+    },
+    "5": {
+      "k": 5,
+      "quasi_identifiers": [
+        "district",
+        "age",
+        "gender",
+        "education_level"
+      ],
+      "risk": [
+        {
+          "Stage": "Original",
+          "Assessed": 5000,
+          "Sample unique": 1992,
+          "Records below k": 4542
+        },
+        {
+          "Stage": "Candidate",
+          "Assessed": 5000,
+          "Sample unique": 10,
+          "Records below k": 12
+        }
+      ],
+      "generalized_below": 28,
+      "budget": 60,
+      "cells": 60,
+      "affected": 60,
+      "utility": [
+        {
+          "Estimate": "Mean monthly earnings",
+          "Original": 115.91500169,
+          "Candidate": 115.91500169,
+          "Original n": 2961,
+          "Candidate n": 2961,
+          "Common sample change": 0.0
+        },
+        {
+          "Estimate": "Hours coefficient",
+          "Original": 1.27107275,
+          "Candidate": 1.29115673,
+          "Original n": 2961,
+          "Candidate n": 2938,
+          "Common sample change": 0.0
+        }
+      ],
+      "unmet": 1,
+      "review": {
+        "met": 2,
+        "unmet": 3,
+        "unevaluable": 2,
+        "unspecified": 0,
+        "not_applicable": 1,
+        "requires_human_review": 4,
+        "blocking_criteria": 8,
+        "missing_evidence": 6,
+        "human_decisions_required": 4,
+        "candidate_status": "incomplete_candidate",
+        "review_status": "incomplete_candidate",
+        "release_authorized": false
+      },
+      "criteria": [
+        {
+          "description": "Candidate-specific validation failures",
+          "status": "unevaluable",
+          "blocking": true
+        },
+        {
+          "description": "Confirm candidate dictionary and changed variable definitions",
+          "status": "requires_human_review",
+          "blocking": true
+        },
+        {
+          "description": "Methodology and transformation configuration available",
+          "status": "met",
+          "blocking": false
+        },
+        {
+          "description": "Zero records below selected exact-pattern k",
+          "status": "unmet",
+          "blocking": true
+        },
+        {
+          "description": "Maximum records below selected l across assessed attributes",
+          "status": "unmet",
+          "blocking": true
+        },
+        {
+          "description": "No unmet configured utility tolerances",
+          "status": "unmet",
+          "blocking": true
+        },
+        {
+          "description": "Complex survey design information",
+          "status": "not_applicable",
+          "blocking": false
+        },
+        {
+          "description": "Candidate workflow reproduction reviewed",
+          "status": "requires_human_review",
+          "blocking": false
+        },
+        {
+          "description": "Expected candidate schema excludes direct identifiers and internal audit columns",
+          "status": "met",
+          "blocking": false
+        },
+        {
+          "description": "Candidate dimensions and independent class counts reconciled",
+          "status": "unevaluable",
+          "blocking": true
+        },
+        {
+          "description": "Contextual disclosure review",
+          "status": "requires_human_review",
+          "blocking": true
+        },
+        {
+          "description": "Institutional release decision",
+          "status": "requires_human_review",
+          "blocking": true
+        }
+      ]
+    }
+  },
+  "design": {
+    "weight": "sampling_weight",
+    "weight_type": "sampling",
+    "population_totals": true,
+    "strata": "stratum",
+    "psu": "psu",
+    "variance_method": "srswor",
+    "fpc": "population_psus",
+    "missing_policy": "error",
+    "singleton_policy": "unavailable"
+  }
+}

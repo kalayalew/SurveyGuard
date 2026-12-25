@@ -1,0 +1,13 @@
+{
+  "dataset": {"label": "Fictional Phase 9 individual fixture", "description": "Illustrative records for local workflow verification"},
+  "variables": {
+    "person_id": {"label": "Person identifier", "analytical_type": "categorical", "roles": ["direct_identifier"], "confirmed_roles": ["direct_identifier"], "required": true},
+    "household_id": {"label": "Household key", "analytical_type": "categorical", "roles": ["identifier"], "confirmed_roles": ["identifier"]},
+    "age": {"label": "Age", "units": "years", "analytical_type": "numeric_discrete", "valid_range": {"min": 18, "max": 100, "integer": true}, "required": true, "roles": ["quasi_identifier"], "confirmed_roles": ["quasi_identifier"]},
+    "code": {"label": "Employment status", "analytical_type": "categorical", "categories": [1, 2], "value_labels": [{"code": 1, "label": "Working"}, {"code": 2, "label": "Not working"}, {"code": 99, "label": "No response"}], "missing_codes": [99], "user_missing_ranges": [{"lo": 99, "hi": 99}]},
+    "income": {"label": "Personal income", "units": "fictional currency", "analytical_type": "numeric_continuous", "valid_range": {"min": 0}, "missing_codes": [-99], "roles": ["sensitive_attribute"], "confirmed_roles": ["sensitive_attribute"]},
+    "weight": {"label": "Sampling weight", "analytical_type": "numeric_continuous", "roles": ["weight"], "confirmed_roles": ["weight"], "valid_range": {"min": 0, "min_inclusive": false}},
+    "psu": {"label": "Sampling cluster", "analytical_type": "categorical", "roles": ["psu"], "confirmed_roles": ["psu"]},
+    "stratum": {"label": "Sampling stratum", "analytical_type": "categorical", "roles": ["stratum"], "confirmed_roles": ["stratum"]}
+  }
+}

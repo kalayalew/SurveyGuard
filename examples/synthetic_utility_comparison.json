@@ -1,0 +1,18 @@
+{
+  "k_values": [3, 5],
+  "categorical": ["district", "age", "gender", "education_level", "employment_status"],
+  "numerical": ["monthly_earnings", "hours_worked"],
+  "subgroup": "gender",
+  "tolerances": {
+    "near_zero": 0.01,
+    "analyses": {
+      "earnings_distribution": {"mean": 1.0},
+      "earnings_model": {"coefficient": 2.0},
+      "assistance_indicator": {"proportion": 0.01}
+    },
+    "distributions": {
+      "gender": {"total_variation": 0.01},
+      "age": {"total_variation": 0.01}
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "seed": 812,
+  "strata": [
+    {
+      "name": "Coastal",
+      "population_psus": 12,
+      "sample_psus": 4,
+      "income_shift": 100
+    },
+    {
+      "name": "Highland",
+      "population_psus": 15,
+      "sample_psus": 6,
+      "income_shift": 0
+    },
+    {
+      "name": "Interior",
+      "population_psus": 18,
+      "sample_psus": 3,
+      "income_shift": -80
+    }
+  ],
+  "design": {
+    "weight": "sampling_weight",
+    "weight_type": "sampling",
+    "population_totals": true,
+    "strata": "stratum",
+    "psu": "psu",
+    "variance_method": "srswor",
+    "fpc": "population_psus",
+    "missing_policy": "error",
+    "singleton_policy": "unavailable"
+  },
+  "analyses": [
+    {
+      "id": "income_mean",
+      "type": "estimate",
+      "parameters": {
+        "column": "income",
+        "statistic": "mean"
+      }
+    },
+    {
+      "id": "income_total",
+      "type": "estimate",
+      "parameters": {
+        "column": "income",
+        "statistic": "total"
+      }
+    },
+    {
+      "id": "employment",
+      "type": "estimate",
+      "parameters": {
+        "column": "employed",
+        "statistic": "proportion",
+        "positive": 1,
+        "negative": 0
+      }
+    },
+    {
+      "id": "rural_income",
+      "type": "estimate",
+      "parameters": {
+        "column": "income",
+        "statistic": "mean",
+        "group_by": "residence",
+        "group_level": "Rural"
+      }
+    },
+    {
+      "id": "rural_employment",
+      "type": "estimate",
+      "parameters": {
+        "column": "employed",
+        "statistic": "proportion",
+        "positive": 1,
+        "negative": 0,
+        "group_by": "residence",
+        "group_level": "Rural"
+      }
+    },
+    {
+      "id": "rural_income_total",
+      "type": "estimate",
+      "parameters": {
+        "column": "income",
+        "statistic": "total",
+        "group_by": "residence",
+        "group_level": "Rural"
+      }
+    },
+    {
+      "id": "income_model",
+      "type": "regression",
+      "parameters": {
+        "outcome": "income",
+        "predictors": [
+          "education"
+        ],
+        "categorical": {
+          "residence": [
+            "Urban",
+            "Rural"
+          ]
+        }
+      }
+    },
+    {
+      "id": "employment_model",
+      "type": "regression",
+      "parameters": {
+        "outcome": "employed",
+        "predictors": [
+          "education"
+        ],
+        "categorical": {
+          "residence": [
+            "Urban",
+            "Rural"
+          ]
+        },
+        "family": "logistic"
+      }
+    },
+    {
+      "id": "income_subgroups",
+      "type": "subgroup",
+      "parameters": {
+        "columns": [
+          "income"
+        ],
+        "group_by": "residence",
+        "levels": [
+          "Urban",
+          "Rural"
+        ]
+      }
+    },
+    {
+      "id": "employment_table",
+      "type": "contingency",
+      "parameters": {
+        "row": "residence",
+        "column": "employed",
+        "row_levels": [
+          "Urban",
+          "Rural"
+        ],
+        "column_levels": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "generalization": {
+    "rules": [
+      {
+        "type": "interval",
+        "variable": "age",
+        "boundaries": [
+          18,
+          30,
+          45,
+          60,
+          80
+        ],
+        "labels": [
+          "18–29",
+          "30–44",
+          "45–59",
+          "60–80"
+        ]
+      }
+    ]
+  },
+  "suppression": {
+    "quasi_identifiers": [
+      "age",
+      "education",
+      "residence"
+    ],
+    "eligible": [
+      "residence"
+    ],
+    "protected": [
+      "age",
+      "education"
+    ],
+    "k": 3,
+    "max_cells": 30
+  }
+}

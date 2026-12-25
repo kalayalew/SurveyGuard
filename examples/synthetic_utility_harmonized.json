@@ -1,0 +1,27 @@
+[
+  {
+    "id": "age_band_distribution",
+    "type": "frequency",
+    "parameters": {
+      "column": "age",
+      "levels": [
+        "18–29",
+        "30–44",
+        "45–59",
+        "60–74",
+        "75–90"
+      ]
+    }
+  },
+  {
+    "id": "education_band_distribution",
+    "type": "frequency",
+    "parameters": {
+      "column": "education_level",
+      "levels": [
+        "Basic or less",
+        "Secondary or higher"
+      ]
+    }
+  }
+]

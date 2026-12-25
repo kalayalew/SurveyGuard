@@ -1,0 +1,23 @@
+{
+  "direct_identifiers": {
+    "respondent_id": "A unique adult record key. Keep it separate from the QI combinations.",
+    "household_id": "A direct household key shared by its adults. Its linkage implications depend on whether the key is available elsewhere."
+  },
+  "quasi_identifier_rationale": {
+    "region": "Broad residence geography could be known to someone familiar with a respondent.",
+    "district": "Finer residence geography can narrow a match within a region. District already identifies region in SSES.",
+    "age": "Exact age in years could be known from a roster or from prior knowledge.",
+    "gender": "Gender may be known to an observer or present in another record.",
+    "education_level": "A schooling band could be known from a roster or prior knowledge.",
+    "sector": "A person's main-job sector may be known. It applies only to employed adults, so adding it also illustrates structural missingness."
+  },
+  "qi_sets": {
+    "regional_demographics": ["region", "age", "gender"],
+    "district_demographics": ["district", "age", "gender"],
+    "district_demographics_education": ["district", "age", "gender", "education_level"],
+    "district_demographics_education_sector": ["district", "age", "gender", "education_level", "sector"]
+  },
+  "k_values": [2, 3, 5, 10],
+  "missing_policies": ["exact_pattern", "complete_case"],
+  "leave_one_out_set": "district_demographics_education_sector"
+}

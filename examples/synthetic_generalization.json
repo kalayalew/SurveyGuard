@@ -1,0 +1,122 @@
+{
+  "quasi_identifiers": [
+    "district",
+    "age",
+    "gender",
+    "education_level"
+  ],
+  "direct_identifiers": [
+    "respondent_id",
+    "household_id"
+  ],
+  "remove_columns": [
+    "years_of_schooling"
+  ],
+  "rationale": {
+    "age": "Retain broad life-stage bands while discarding exact years.",
+    "district": "Use the documented region hierarchy while discarding precise district geography.",
+    "education_level": "Distinguish basic schooling from secondary or higher.",
+    "years_of_schooling": "Exact school years can reconstruct the original schooling band."
+  },
+  "rules": [
+    {
+      "type": "interval",
+      "variable": "age",
+      "boundaries": [
+        18,
+        30,
+        45,
+        60,
+        75,
+        90
+      ],
+      "labels": [
+        "18–29",
+        "30–44",
+        "45–59",
+        "60–74",
+        "75–90"
+      ]
+    },
+    {
+      "type": "geography",
+      "variable": "district",
+      "hierarchy_column": "region"
+    },
+    {
+      "type": "recode",
+      "variable": "education_level",
+      "mapping": [
+        [
+          "No schooling",
+          "Basic or less"
+        ],
+        [
+          "Some primary",
+          "Basic or less"
+        ],
+        [
+          "Primary",
+          "Basic or less"
+        ],
+        [
+          "Secondary",
+          "Secondary or higher"
+        ],
+        [
+          "Postsecondary",
+          "Secondary or higher"
+        ]
+      ]
+    }
+  ],
+  "scenarios": {
+    "age_only": [
+      "age"
+    ],
+    "age_geography": [
+      "age",
+      "district"
+    ],
+    "age_geography_education": [
+      "age",
+      "district",
+      "education_level"
+    ]
+  },
+  "sensitive": {
+    "attributes": [
+      "food_insecurity",
+      "receives_assistance"
+    ],
+    "l": 2,
+    "concentration_threshold": 0.8
+  },
+  "sensitive_rationale": {
+    "food_insecurity": "Household hardship is potentially sensitive.",
+    "receives_assistance": "Receipt of support can expose household circumstances."
+  },
+  "suppression": {
+    "eligible": [
+      "gender",
+      "education_level",
+      "age"
+    ],
+    "protected": [
+      "district"
+    ],
+    "costs": {
+      "gender": 1,
+      "education_level": 2,
+      "age": 3
+    },
+    "max_iterations": 100
+  },
+  "suppression_rationale": "Preserve broad geography for regional analysis. Penalize loss of age and education bands more heavily for this illustration; compare 15, 60 and 160 cells, using 60 for both exports to make scenarios comparable.",
+  "budgets": [
+    15,
+    60,
+    160
+  ],
+  "candidate_budget": 60
+}

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+demo_assets/*.csv -text
+demo_assets/*.json -text

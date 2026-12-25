@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use SurveyGuard, please cite the software version and report your analysis settings."
+type: software
+title: "SurveyGuard"
+version: "0.1.0"
+authors:
+  - given-names: "Kalkidan"
+    family-names: "Ayalew"
+license: BSD-3-Clause
+repository-code: "https://github.com/kalayalew/SurveyGuard"
+abstract: >-
+  An integrated Python research platform for survey data quality, statistical analysis, disclosure control, analytical utility assessment and reproducible reporting.
+  Version 0.1.0 is an Experimental Preview. Demonstration data are synthetic.
+keywords:
+  - survey methodology
+  - data quality
+  - statistical analysis
+  - statistical disclosure control
+  - analytical utility
+  - reproducible research

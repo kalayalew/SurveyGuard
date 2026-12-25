@@ -1,0 +1,1015 @@
+{
+  "rules": [
+    {
+      "id": "required.respondent_id",
+      "type": "required",
+      "variable": "respondent_id",
+      "description": "This response is required."
+    },
+    {
+      "id": "required.household_id",
+      "type": "required",
+      "variable": "household_id",
+      "description": "This response is required."
+    },
+    {
+      "id": "required.region",
+      "type": "required",
+      "variable": "region",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.region",
+      "type": "categories",
+      "variable": "region",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "Avenor",
+        "Brelith",
+        "Corvane",
+        "Demerin",
+        "Elarune"
+      ]
+    },
+    {
+      "id": "group_consistency.region",
+      "type": "group_consistency",
+      "variable": "region",
+      "description": "Observed values must agree within the household.",
+      "group_by": [
+        "household_id"
+      ]
+    },
+    {
+      "id": "required.district",
+      "type": "required",
+      "variable": "district",
+      "description": "This response is required."
+    },
+    {
+      "id": "group_consistency.district",
+      "type": "group_consistency",
+      "variable": "district",
+      "description": "Observed values must agree within the household.",
+      "group_by": [
+        "household_id"
+      ]
+    },
+    {
+      "id": "required.residence_type",
+      "type": "required",
+      "variable": "residence_type",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.residence_type",
+      "type": "categories",
+      "variable": "residence_type",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "Urban",
+        "Rural"
+      ]
+    },
+    {
+      "id": "group_consistency.residence_type",
+      "type": "group_consistency",
+      "variable": "residence_type",
+      "description": "Observed values must agree within the household.",
+      "group_by": [
+        "household_id"
+      ]
+    },
+    {
+      "id": "required.age",
+      "type": "required",
+      "variable": "age",
+      "description": "This response is required."
+    },
+    {
+      "id": "required.gender",
+      "type": "required",
+      "variable": "gender",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.gender",
+      "type": "categories",
+      "variable": "gender",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "Woman",
+        "Man",
+        "Nonbinary"
+      ]
+    },
+    {
+      "id": "required.marital_status",
+      "type": "required",
+      "variable": "marital_status",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.marital_status",
+      "type": "categories",
+      "variable": "marital_status",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "Never married",
+        "Married or partnered",
+        "Separated or divorced",
+        "Widowed"
+      ]
+    },
+    {
+      "id": "required.population_group",
+      "type": "required",
+      "variable": "population_group",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.population_group",
+      "type": "categories",
+      "variable": "population_group",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "Aster",
+        "Brindle",
+        "Celyn"
+      ]
+    },
+    {
+      "id": "group_consistency.population_group",
+      "type": "group_consistency",
+      "variable": "population_group",
+      "description": "Observed values must agree within the household.",
+      "group_by": [
+        "household_id"
+      ]
+    },
+    {
+      "id": "required.household_size",
+      "type": "required",
+      "variable": "household_size",
+      "description": "This response is required."
+    },
+    {
+      "id": "group_consistency.household_size",
+      "type": "group_consistency",
+      "variable": "household_size",
+      "description": "Observed values must agree within the household.",
+      "group_by": [
+        "household_id"
+      ]
+    },
+    {
+      "id": "required.relationship_to_head",
+      "type": "required",
+      "variable": "relationship_to_head",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.relationship_to_head",
+      "type": "categories",
+      "variable": "relationship_to_head",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "Head",
+        "Spouse or partner",
+        "Adult child",
+        "Other relative",
+        "Non-relative"
+      ]
+    },
+    {
+      "id": "required.education_level",
+      "type": "required",
+      "variable": "education_level",
+      "description": "This response is required."
+    },
+    {
+      "id": "required.years_of_schooling",
+      "type": "required",
+      "variable": "years_of_schooling",
+      "description": "This response is required."
+    },
+    {
+      "id": "required.literacy",
+      "type": "required",
+      "variable": "literacy",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.literacy",
+      "type": "categories",
+      "variable": "literacy",
+      "description": "Use a Boolean response.",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "required.vocational_training",
+      "type": "required",
+      "variable": "vocational_training",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.vocational_training",
+      "type": "categories",
+      "variable": "vocational_training",
+      "description": "Use a Boolean response.",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "required.employment_status",
+      "type": "required",
+      "variable": "employment_status",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.employment_status",
+      "type": "categories",
+      "variable": "employment_status",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "Employed",
+        "Unemployed",
+        "Outside labor force"
+      ]
+    },
+    {
+      "id": "conditional_required.employment_type",
+      "type": "conditional_required",
+      "variable": "employment_type",
+      "description": "Applicable responses must be present.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Employed"
+      }
+    },
+    {
+      "id": "skip.employment_type",
+      "type": "skip",
+      "variable": "employment_type",
+      "description": "Inapplicable responses must be blank.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Employed"
+      }
+    },
+    {
+      "id": "categories.employment_type",
+      "type": "categories",
+      "variable": "employment_type",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "Employee",
+        "Self-employed",
+        "Unpaid family worker"
+      ]
+    },
+    {
+      "id": "conditional_required.sector",
+      "type": "conditional_required",
+      "variable": "sector",
+      "description": "Applicable responses must be present.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Employed"
+      }
+    },
+    {
+      "id": "skip.sector",
+      "type": "skip",
+      "variable": "sector",
+      "description": "Inapplicable responses must be blank.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Employed"
+      }
+    },
+    {
+      "id": "categories.sector",
+      "type": "categories",
+      "variable": "sector",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "Agriculture",
+        "Industry",
+        "Services"
+      ]
+    },
+    {
+      "id": "conditional_required.hours_worked",
+      "type": "conditional_required",
+      "variable": "hours_worked",
+      "description": "Applicable responses must be present.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Employed"
+      }
+    },
+    {
+      "id": "skip.hours_worked",
+      "type": "skip",
+      "variable": "hours_worked",
+      "description": "Inapplicable responses must be blank.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Employed"
+      }
+    },
+    {
+      "id": "conditional_required.monthly_earnings",
+      "type": "conditional_required",
+      "variable": "monthly_earnings",
+      "description": "Applicable responses must be present.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Employed"
+      }
+    },
+    {
+      "id": "skip.monthly_earnings",
+      "type": "skip",
+      "variable": "monthly_earnings",
+      "description": "Inapplicable responses must be blank.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Employed"
+      }
+    },
+    {
+      "id": "conditional_required.formal_contract",
+      "type": "conditional_required",
+      "variable": "formal_contract",
+      "description": "Applicable responses must be present.",
+      "when": {
+        "and": [
+          {
+            "column": "employment_status",
+            "op": "eq",
+            "value": "Employed"
+          },
+          {
+            "column": "employment_type",
+            "op": "eq",
+            "value": "Employee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "skip.formal_contract",
+      "type": "skip",
+      "variable": "formal_contract",
+      "description": "Inapplicable responses must be blank.",
+      "when": {
+        "and": [
+          {
+            "column": "employment_status",
+            "op": "eq",
+            "value": "Employed"
+          },
+          {
+            "column": "employment_type",
+            "op": "eq",
+            "value": "Employee"
+          }
+        ]
+      }
+    },
+    {
+      "id": "categories.formal_contract",
+      "type": "categories",
+      "variable": "formal_contract",
+      "description": "Use a Boolean response.",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "required.job_search",
+      "type": "required",
+      "variable": "job_search",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.job_search",
+      "type": "categories",
+      "variable": "job_search",
+      "description": "Use a Boolean response.",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "conditional_required.unemployment_duration",
+      "type": "conditional_required",
+      "variable": "unemployment_duration",
+      "description": "Applicable responses must be present.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Unemployed"
+      }
+    },
+    {
+      "id": "skip.unemployment_duration",
+      "type": "skip",
+      "variable": "unemployment_duration",
+      "description": "Inapplicable responses must be blank.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Unemployed"
+      }
+    },
+    {
+      "id": "required.work_experience",
+      "type": "required",
+      "variable": "work_experience",
+      "description": "This response is required."
+    },
+    {
+      "id": "required.bank_account",
+      "type": "required",
+      "variable": "bank_account",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.bank_account",
+      "type": "categories",
+      "variable": "bank_account",
+      "description": "Use a Boolean response.",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "required.savings",
+      "type": "required",
+      "variable": "savings",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.savings",
+      "type": "categories",
+      "variable": "savings",
+      "description": "Use a Boolean response.",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "conditional_required.savings_amount",
+      "type": "conditional_required",
+      "variable": "savings_amount",
+      "description": "Applicable responses must be present.",
+      "when": {
+        "column": "savings",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "skip.savings_amount",
+      "type": "skip",
+      "variable": "savings_amount",
+      "description": "Inapplicable responses must be blank.",
+      "when": {
+        "column": "savings",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "required.borrowed",
+      "type": "required",
+      "variable": "borrowed",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.borrowed",
+      "type": "categories",
+      "variable": "borrowed",
+      "description": "Use a Boolean response.",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "conditional_required.loan_amount",
+      "type": "conditional_required",
+      "variable": "loan_amount",
+      "description": "Applicable responses must be present.",
+      "when": {
+        "column": "borrowed",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "skip.loan_amount",
+      "type": "skip",
+      "variable": "loan_amount",
+      "description": "Inapplicable responses must be blank.",
+      "when": {
+        "column": "borrowed",
+        "op": "eq",
+        "value": true
+      }
+    },
+    {
+      "id": "required.household_income",
+      "type": "required",
+      "variable": "household_income",
+      "description": "This response is required."
+    },
+    {
+      "id": "group_consistency.household_income",
+      "type": "group_consistency",
+      "variable": "household_income",
+      "description": "Observed values must agree within the household.",
+      "group_by": [
+        "household_id"
+      ]
+    },
+    {
+      "id": "required.food_insecurity",
+      "type": "required",
+      "variable": "food_insecurity",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.food_insecurity",
+      "type": "categories",
+      "variable": "food_insecurity",
+      "description": "Use a category listed in the data dictionary.",
+      "values": [
+        "None or mild",
+        "Moderate",
+        "Severe"
+      ]
+    },
+    {
+      "id": "group_consistency.food_insecurity",
+      "type": "group_consistency",
+      "variable": "food_insecurity",
+      "description": "Observed values must agree within the household.",
+      "group_by": [
+        "household_id"
+      ]
+    },
+    {
+      "id": "required.receives_assistance",
+      "type": "required",
+      "variable": "receives_assistance",
+      "description": "This response is required."
+    },
+    {
+      "id": "categories.receives_assistance",
+      "type": "categories",
+      "variable": "receives_assistance",
+      "description": "Use a Boolean response.",
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "group_consistency.receives_assistance",
+      "type": "group_consistency",
+      "variable": "receives_assistance",
+      "description": "Observed values must agree within the household.",
+      "group_by": [
+        "household_id"
+      ]
+    },
+    {
+      "id": "categories.district",
+      "type": "categories",
+      "variable": "district",
+      "description": "Use a listed district.",
+      "values": [
+        "Avenor Vale",
+        "Avenor Ridge",
+        "Avenor Reach",
+        "Brelith Vale",
+        "Brelith Ridge",
+        "Brelith Reach",
+        "Corvane Vale",
+        "Corvane Ridge",
+        "Corvane Reach",
+        "Demerin Vale",
+        "Demerin Ridge",
+        "Demerin Reach",
+        "Elarune Vale",
+        "Elarune Ridge",
+        "Elarune Reach"
+      ]
+    },
+    {
+      "id": "categories.education_level",
+      "type": "categories",
+      "variable": "education_level",
+      "description": "Use a listed schooling band.",
+      "values": [
+        "No schooling",
+        "Some primary",
+        "Primary",
+        "Secondary",
+        "Postsecondary"
+      ]
+    },
+    {
+      "id": "range.age",
+      "type": "range",
+      "variable": "age",
+      "description": "Use a whole number from 18 to 90.",
+      "min": 18,
+      "max": 90,
+      "integer": true
+    },
+    {
+      "id": "range.household_size",
+      "type": "range",
+      "variable": "household_size",
+      "description": "Use a whole number from 1 to 10.",
+      "min": 1,
+      "max": 10,
+      "integer": true
+    },
+    {
+      "id": "range.years_of_schooling",
+      "type": "range",
+      "variable": "years_of_schooling",
+      "description": "Use a whole number from 0 to 22.",
+      "min": 0,
+      "max": 22,
+      "integer": true
+    },
+    {
+      "id": "range.hours_worked",
+      "type": "range",
+      "variable": "hours_worked",
+      "description": "Use a whole number from 1 to 80.",
+      "min": 1,
+      "max": 80,
+      "integer": true
+    },
+    {
+      "id": "range.unemployment_duration",
+      "type": "range",
+      "variable": "unemployment_duration",
+      "description": "Use a whole number from 0 to 900.",
+      "min": 0,
+      "max": 900,
+      "integer": true
+    },
+    {
+      "id": "range.work_experience",
+      "type": "range",
+      "variable": "work_experience",
+      "description": "Use a whole number from 0 to 75.",
+      "min": 0,
+      "max": 75,
+      "integer": true
+    },
+    {
+      "id": "range.savings_amount",
+      "type": "range",
+      "variable": "savings_amount",
+      "description": "The reported amount must be positive.",
+      "min": 0,
+      "min_inclusive": false
+    },
+    {
+      "id": "range.loan_amount",
+      "type": "range",
+      "variable": "loan_amount",
+      "description": "The reported amount must be positive.",
+      "min": 0,
+      "min_inclusive": false
+    },
+    {
+      "id": "range.household_income",
+      "type": "range",
+      "variable": "household_income",
+      "description": "The reported amount must be positive.",
+      "min": 0,
+      "min_inclusive": false
+    },
+    {
+      "id": "range.monthly_earnings",
+      "type": "range",
+      "variable": "monthly_earnings",
+      "description": "Earnings must be nonnegative.",
+      "min": 0
+    },
+    {
+      "id": "logic.district",
+      "type": "logic",
+      "variable": "district",
+      "description": "District must be nested in the reported region.",
+      "assert": {
+        "or": [
+          {
+            "and": [
+              {
+                "column": "region",
+                "op": "eq",
+                "value": "Avenor"
+              },
+              {
+                "column": "district",
+                "op": "in",
+                "values": [
+                  "Avenor Vale",
+                  "Avenor Ridge",
+                  "Avenor Reach"
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "region",
+                "op": "eq",
+                "value": "Brelith"
+              },
+              {
+                "column": "district",
+                "op": "in",
+                "values": [
+                  "Brelith Vale",
+                  "Brelith Ridge",
+                  "Brelith Reach"
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "region",
+                "op": "eq",
+                "value": "Corvane"
+              },
+              {
+                "column": "district",
+                "op": "in",
+                "values": [
+                  "Corvane Vale",
+                  "Corvane Ridge",
+                  "Corvane Reach"
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "region",
+                "op": "eq",
+                "value": "Demerin"
+              },
+              {
+                "column": "district",
+                "op": "in",
+                "values": [
+                  "Demerin Vale",
+                  "Demerin Ridge",
+                  "Demerin Reach"
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "region",
+                "op": "eq",
+                "value": "Elarune"
+              },
+              {
+                "column": "district",
+                "op": "in",
+                "values": [
+                  "Elarune Vale",
+                  "Elarune Ridge",
+                  "Elarune Reach"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "logic.education_level",
+      "type": "logic",
+      "variable": "education_level",
+      "description": "Schooling band must match the completed years.",
+      "assert": {
+        "or": [
+          {
+            "and": [
+              {
+                "column": "education_level",
+                "op": "eq",
+                "value": "No schooling"
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 0
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "education_level",
+                "op": "eq",
+                "value": "Some primary"
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 1
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "education_level",
+                "op": "eq",
+                "value": "Primary"
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 6
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 11
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "education_level",
+                "op": "eq",
+                "value": "Secondary"
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 12
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 14
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "education_level",
+                "op": "eq",
+                "value": "Postsecondary"
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "ge",
+                "value": 15
+              },
+              {
+                "column": "years_of_schooling",
+                "op": "le",
+                "value": 22
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "logic.job_search",
+      "type": "logic",
+      "variable": "job_search",
+      "description": "Job search is true exactly when unemployed.",
+      "assert": {
+        "or": [
+          {
+            "and": [
+              {
+                "column": "employment_status",
+                "op": "eq",
+                "value": "Unemployed"
+              },
+              {
+                "column": "job_search",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "employment_status",
+                "op": "ne",
+                "value": "Unemployed"
+              },
+              {
+                "column": "job_search",
+                "op": "eq",
+                "value": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "logic.monthly_earnings",
+      "type": "logic",
+      "variable": "monthly_earnings",
+      "description": "Unpaid family workers report zero earnings and paid workers report positive earnings.",
+      "when": {
+        "column": "employment_status",
+        "op": "eq",
+        "value": "Employed"
+      },
+      "assert": {
+        "or": [
+          {
+            "and": [
+              {
+                "column": "employment_type",
+                "op": "eq",
+                "value": "Unpaid family worker"
+              },
+              {
+                "column": "monthly_earnings",
+                "op": "eq",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "column": "employment_type",
+                "op": "ne",
+                "value": "Unpaid family worker"
+              },
+              {
+                "column": "monthly_earnings",
+                "op": "gt",
+                "value": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "import": {"types": {"person_id": "string", "household_id": "string", "age": "integer", "code": "integer", "income": "float", "weight": "float", "psu": "string", "stratum": "string"}, "missing_codes": {"household_id": [""]}},
+  "metadata_edit": {"variables": {"income": {"description": "Illustrative individual income for the demonstration"}}},
+  "cleaning": {"operations": [
+    {"id": "income_missing", "type": "standardize_missing", "variable": "income", "values": [-99], "reason": "Documented no-response code", "max_cells": 1},
+    {"id": "status_missing", "type": "standardize_missing", "variable": "code", "values": [99], "reason": "Documented no-response code", "max_cells": 1}
+  ]},
+  "generalization": {"rules": [{"type": "interval", "variable": "age", "boundaries": [18, 35, 55, 100], "labels": ["18–34", "35–54", "55–100"]}], "direct_identifiers": ["person_id"], "remove_columns": ["household_id"]},
+  "merge": {"keys": ["household_id"], "relationship": "many_to_one", "how": "outer", "max_rows": 20},
+  "append": {},
+  "analyses": [{"id": "income", "type": "descriptive", "parameters": {"columns": ["income"]}}, {"id": "age", "type": "descriptive", "parameters": {"columns": ["age"]}}],
+  "survey_design": {"weight": "from_metadata", "weight_type": "sampling", "psu": "from_metadata", "strata": "from_metadata", "variance_method": "ultimate_cluster_wr"},
+  "weighted_analysis": {"id": "weighted_income", "type": "estimate", "parameters": {"column": "income", "statistic": "mean"}}
+}
